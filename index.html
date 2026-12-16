@@ -21,6 +21,7 @@
         <span>Pizza Shell</span>
       </a>
       <nav class="nav-links">
+        <a href="#screenshots">Screenshots</a>
         <a href="#features">Overview</a>
         <a href="#support">Support</a>
         <a href="#cli">CLI</a>
@@ -53,6 +54,18 @@
         <path d="M0,110 C220,40 420,165 720,115 C1020,65 1220,150 1440,85 L1440,180 L0,180 Z" fill="rgba(255, 255, 255, 0.024)" />
         <path d="M0,135 C280,175 540,75 860,130 C1120,175 1300,110 1440,130 L1440,180 L0,180 Z" fill="rgba(255, 160, 70, 0.025)" />
       </svg>
+    </section>
+
+    <section class="section container" id="screenshots">
+      <h2>Screenshots</h2>
+      <div class="shots-grid">
+        <figure class="shot"><img src="img/shot-1.jpg" alt="Desktop & Menu Bar" loading="lazy" /><figcaption>Desktop &amp; Menu Bar</figcaption></figure>
+        <figure class="shot"><img src="img/shot-2.jpg" alt="Desktop Widgets" loading="lazy" /><figcaption>Desktop Widgets</figcaption></figure>
+        <figure class="shot"><img src="img/shot-3.jpg" alt="Control Center" loading="lazy" /><figcaption>Control Center</figcaption></figure>
+        <figure class="shot"><img src="img/shot-4.jpg" alt="System Menu" loading="lazy" /><figcaption>System Menu</figcaption></figure>
+        <figure class="shot"><img src="img/shot-5.jpg" alt="Settings Welcome" loading="lazy" /><figcaption>Settings</figcaption></figure>
+        <figure class="shot"><img src="img/shot-6.jpg" alt="Display Settings" loading="lazy" /><figcaption>Display Settings</figcaption></figure>
+      </div>
     </section>
 
     <section class="section container" id="features">
@@ -125,6 +138,10 @@ pizza-shell start | stop | restart | reload | status | settings | wallpapers | l
     </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
   <script>
     const btn = document.getElementById("copy-btn");
     const cmd = document.getElementById("install-cmd");
@@ -136,6 +153,20 @@ pizza-shell start | stop | restart | reload | status | settings | wallpapers | l
       } catch {
         btn.textContent = "Error";
       }
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".shot img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
     });
 
     // Subtle ambient particles on background
