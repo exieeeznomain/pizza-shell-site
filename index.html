@@ -8,10 +8,12 @@
   <link rel="icon" href="img/pizza-logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
   <header class="nav-wrap">
     <div class="nav-pill">
       <a class="brand" href="#">
@@ -28,16 +30,30 @@
   </header>
 
   <main>
-    <section class="hero container">
-      <img class="hero-logo" src="img/pizza-logo.png" alt="Pizza Shell" width="104" height="104" />
-      <h1>Pizza Shell</h1>
-      <p class="subtitle">Minimal Wayland desktop shell built with Quickshell (Qt6/QML) and Rust.</p>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="logo-stage">
+          <div class="logo-glow" aria-hidden="true"></div>
+          <img class="hero-logo" src="img/pizza-logo.png" alt="Pizza Shell" width="230" height="230" />
+        </div>
 
-      <div class="install-pill" id="install">
-        <span class="prompt">$</span>
-        <code id="install-cmd">curl -fsSL https://exieeeznomain.github.io/pizza-shell-site/get | bash</code>
-        <button id="copy-btn" type="button">Copy</button>
+        <h1 class="hero-title">Pizza Shell</h1>
+        <p class="subtitle">A Wayland desktop shell built with Quickshell (Qt6/QML) and Rust.</p>
+
+        <div class="hero-actions">
+          <div class="install-pill" id="install">
+            <span class="prompt">$</span>
+            <code id="install-cmd">curl -fsSL https://exieeeznomain.github.io/pizza-shell-site/get | bash</code>
+            <button id="copy-btn" type="button" aria-label="Copy install command">Copy</button>
+          </div>
+          <a class="btn-start" href="#cli">Get started</a>
+        </div>
       </div>
+
+      <svg class="hero-waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,110 C220,40 420,165 720,115 C1020,65 1220,150 1440,85 L1440,180 L0,180 Z" fill="rgba(255, 255, 255, 0.024)" />
+        <path d="M0,135 C280,175 540,75 860,130 C1120,175 1300,110 1440,130 L1440,180 L0,180 Z" fill="rgba(255, 160, 70, 0.025)" />
+      </svg>
     </section>
 
     <section class="section container" id="features">
@@ -122,6 +138,43 @@ pizza-shell start | stop | restart | reload | status | settings | wallpapers | l
         btn.textContent = "Error";
       }
     });
+
+    // Subtle ambient particles on background
+    const canvas = document.getElementById("bg-particles");
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, pts = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(48, Math.max(22, Math.floor((w * h) / 38000)));
+      pts = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.5,
+        vy: Math.random() * 0.16 + 0.05,
+        vx: (Math.random() - 0.5) * 0.08,
+        a: Math.random() * 0.45 + 0.15,
+        warm: Math.random() > 0.65
+      }));
+    }
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y > h + 4) { p.y = -4; p.x = Math.random() * w; }
+        if (p.x < -4) p.x = w + 4;
+        if (p.x > w + 4) p.x = -4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.warm ? `rgba(255, 195, 110, ${p.a})` : `rgba(255, 255, 255, ${p.a * 0.75})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    tick();
   </script>
 </body>
 </html>
