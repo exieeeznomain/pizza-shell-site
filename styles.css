@@ -131,33 +131,11 @@ code, pre {
   margin-bottom: 14px;
 }
 
-.logo-glow {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 145, 50, 0.28), transparent 68%);
-  filter: blur(24px);
-  animation: pulseGlow 6s ease-in-out infinite;
-}
-
 .hero-logo {
   position: relative;
   display: block;
   width: clamp(180px, 24vw, 240px);
   height: auto;
-  filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.55));
-  animation: floatLogo 6s ease-in-out infinite;
-}
-
-@keyframes floatLogo {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.7; transform: scale(0.96); }
-  50% { opacity: 1; transform: scale(1.06); }
 }
 
 .hero-title {
