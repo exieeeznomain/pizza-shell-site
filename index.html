@@ -8,25 +8,18 @@
   <link rel="icon" href="img/pizza-logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-orbs" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="bg-grid"></div>
-  </div>
-
   <header class="nav-wrap">
     <div class="nav-pill">
       <a class="brand" href="#">
-        <img src="img/pizza-logo.png" alt="Pizza Shell" width="26" height="26" />
+        <img src="img/pizza-logo.png" alt="Pizza Shell" width="24" height="24" />
         <span>Pizza Shell</span>
       </a>
       <nav class="nav-links">
-        <a href="#preview">Preview</a>
-        <a href="#features">Modules</a>
+        <a href="#features">Overview</a>
         <a href="#support">Support</a>
         <a href="#cli">CLI</a>
       </nav>
@@ -36,10 +29,9 @@
 
   <main>
     <section class="hero container">
-      <div class="version-pill">v0.1-beta · Open Source · AGPL-3.0</div>
-      <img class="hero-logo" src="img/pizza-logo.png" alt="Pizza Shell Logo" width="116" height="116" />
+      <img class="hero-logo" src="img/pizza-logo.png" alt="Pizza Shell" width="104" height="104" />
       <h1>Pizza Shell</h1>
-      <p class="subtitle">Wayland desktop shell with macOS Liquid Glass aesthetics, built on Quickshell (Qt6/QML) and Rust.</p>
+      <p class="subtitle">Minimal Wayland desktop shell built with Quickshell (Qt6/QML) and Rust.</p>
 
       <div class="install-pill" id="install">
         <span class="prompt">$</span>
@@ -48,116 +40,24 @@
       </div>
     </section>
 
-    <section class="preview-section container" id="preview">
-      <div class="preview-tabs" role="tablist">
-        <button class="tab-btn active" data-scene="desktop" type="button">Desktop &amp; Dock</button>
-        <button class="tab-btn" data-scene="spotlight" type="button">Spotlight</button>
-        <button class="tab-btn" data-scene="lock" type="button">Lock Screen</button>
-      </div>
-
-      <div class="stage-frame">
-        <div class="stage-screen">
-          <img class="stage-bg" src="img/tahoe-bg.jpg" alt="26 Tahoe Dark 6K" />
-
-          <!-- Top Menu Bar -->
-          <div class="mock-menubar">
-            <div class="mb-left">
-              <img src="img/pizza-logo.png" alt="" width="14" height="14" />
-              <strong>Pizza Shell</strong>
-              <span>File</span>
-              <span>Edit</span>
-              <span>View</span>
-              <span>Window</span>
-            </div>
-            <div class="mb-right">
-              <span>Wi-Fi</span>
-              <span>94%</span>
-              <span>18:55</span>
-            </div>
-          </div>
-
-          <!-- Scene: Desktop + Dock -->
-          <div class="scene scene-desktop active">
-            <div class="mock-window">
-              <div class="win-bar">
-                <div class="dots"><i></i><i></i><i></i></div>
-                <span>Settings</span>
-              </div>
-              <div class="win-body">
-                <div class="win-side">
-                  <div class="side-item active">Display</div>
-                  <div class="side-item">Wallpaper</div>
-                  <div class="side-item">Lock Screen</div>
-                  <div class="side-item">Keybinds</div>
-                </div>
-                <div class="win-main">
-                  <div class="mock-monitor">DP-1 · 2560×1440 · 144 Hz</div>
-                  <div class="mock-row"><span>Resolution</span><span class="pill-val">2560 × 1440</span></div>
-                  <div class="mock-row"><span>Refresh Rate</span><span class="pill-val">144 Hz</span></div>
-                  <div class="mock-row"><span>Scale</span><span class="pill-val">100%</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mock-dock">
-              <div class="dock-item">Finder</div>
-              <div class="dock-item">Kitty</div>
-              <div class="dock-item">Browser</div>
-              <div class="dock-item">Settings</div>
-              <div class="dock-item">Files</div>
-            </div>
-          </div>
-
-          <!-- Scene: Spotlight -->
-          <div class="scene scene-spotlight">
-            <div class="mock-spotlight">
-              <div class="spot-input">Search apps, files, commands...</div>
-              <div class="spot-list">
-                <div class="spot-row active"><span>Settings</span><small>Pizza Shell</small></div>
-                <div class="spot-row"><span>Screenshot</span><small>Capture Screen</small></div>
-                <div class="spot-row"><span>Wallpapers</span><small>26 Tahoe Dark 6K</small></div>
-                <div class="spot-row"><span>Lock Screen</span><small>PAM Auth</small></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Scene: Lock Screen -->
-          <div class="scene scene-lock">
-            <div class="mock-lock">
-              <div class="lock-date">Wednesday, December 16</div>
-              <div class="lock-time">18:55</div>
-              <div class="lock-user">
-                <div class="lock-avatar">P</div>
-                <div class="lock-pass">••••••••</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section container" id="features">
-      <h2>Architecture &amp; Modules</h2>
+      <h2>Overview</h2>
       <div class="grid">
         <div class="card">
-          <div class="card-tag">QML + Shaders</div>
-          <h3>Liquid Glass UI</h3>
-          <p>Compiled Qt6 shaders (<code>liquid_glass.frag</code>), floating menu bar, control center, dock, and Spotlight.</p>
+          <h3>QML Interface</h3>
+          <p>Top menu bar, control center, floating dock, Spotlight launcher, and Liquid Glass shaders (<code>liquid_glass.frag</code>).</p>
         </div>
         <div class="card">
-          <div class="card-tag">Rust Core</div>
           <h3>pizza-core</h3>
-          <p>System helper binary handling brightness, hardware state, and lightweight background queries.</p>
+          <p>Rust system helper for brightness, hardware metrics, and background queries.</p>
         </div>
         <div class="card">
-          <div class="card-tag">Rust Picker</div>
           <h3>pizza-wallpapers</h3>
-          <p>Fast wallpaper indexer with built-in macOS collection, defaulting to <code>26-Tahoe-Dark-6K.png</code>.</p>
+          <p>Rust wallpaper picker and indexer with bundled macOS wallpapers, defaulting to <code>26-Tahoe-Dark-6K.png</code>.</p>
         </div>
         <div class="card">
-          <div class="card-tag">PAM Lock</div>
-          <h3>macOS Lockscreen</h3>
-          <p>Native PAM authentication, Liquid Glass clock, media controls, and battery/network status.</p>
+          <h3>PAM Lockscreen</h3>
+          <p>Native PAM authentication lockscreen with clock, battery, and network status.</p>
         </div>
       </div>
     </section>
@@ -165,7 +65,7 @@
     <section class="section container" id="support">
       <div class="split">
         <div class="panel">
-          <h2>Supported Distros</h2>
+          <h2>Distributions</h2>
           <ul class="clean-list">
             <li><strong>Arch Linux</strong> — dependencies via <code>pacman</code>, <code>quickshell-git</code> from AUR</li>
             <li><strong>Fedora</strong> — automatic setup via <code>dnf</code></li>
@@ -174,9 +74,9 @@
           </ul>
         </div>
         <div class="panel">
-          <h2>Supported Compositors</h2>
+          <h2>Compositors</h2>
           <ul class="clean-list">
-            <li><strong>Niri</strong> — full support (workspaces, windows, display layout, Hz, scale)</li>
+            <li><strong>Niri</strong> — full support (workspaces, windows, display arrangement, Hz, scale)</li>
             <li><strong>Hyprland</strong> — autostart, keybinds, workspaces, focus, basic outputs</li>
             <li><strong>MangoWC</strong> — autostart, keybinds, tags/focus, basic outputs</li>
             <li><strong>Sway</strong> — autostart, keybinds, workspaces, basic outputs</li>
@@ -186,7 +86,7 @@
     </section>
 
     <section class="section container" id="cli">
-      <h2>CLI &amp; Manual Setup</h2>
+      <h2>Manual Setup &amp; CLI</h2>
       <div class="code-card">
         <pre><code>git clone https://github.com/exieeeznomain/pizza-shell.git
 cd pizza-shell
@@ -200,7 +100,7 @@ pizza-shell start | stop | restart | reload | status | settings | wallpapers | l
   <footer class="footer container">
     <div class="footer-pill">
       <div class="footer-brand">
-        <img src="img/pizza-logo.png" alt="Pizza Shell" width="22" height="22" />
+        <img src="img/pizza-logo.png" alt="Pizza Shell" width="20" height="20" />
         <span>Pizza Shell</span>
       </div>
       <div class="footer-links">
@@ -221,17 +121,6 @@ pizza-shell start | stop | restart | reload | status | settings | wallpapers | l
       } catch {
         btn.textContent = "Error";
       }
-    });
-
-    const tabs = document.querySelectorAll(".tab-btn");
-    const scenes = document.querySelectorAll(".scene");
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.classList.remove("active"));
-        scenes.forEach((s) => s.classList.remove("active"));
-        tab.classList.add("active");
-        document.querySelector(".scene-" + tab.dataset.scene)?.classList.add("active");
-      });
     });
   </script>
 </body>
